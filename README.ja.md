@@ -68,7 +68,7 @@ TOOL4D="/Applications/4D 21.3 LTS (100715)/tool4d.app/Contents/MacOS/tool4d" ./s
 
 `ShadowDemo_SelfTest` は全プリセットをファイルモードで実行し、封筒と書き出された PNG
 を検査し、不正な種類が例外ではなく封筒として返ることを確認します。ヘッドレス環境が
-PNG をデコードできない場合（＝ヘッドレス `tool4d`）は、ピクチャモードのケースを
+PNG をデコードできない環境では、ピクチャモードのケースを
 *skipped* として報告します。JSON レポートは `output/selftest.json` に出力されます。
 
 `--skip-onstartup --dataless` で実行します。デモはデータを保存しないためデータ

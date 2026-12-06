@@ -17,7 +17,7 @@ $presets:=ShadowDemo_Presets()
 $cases:=[]
 $start:=Milliseconds
 
-// Can this host decode a PNG into a picture? A headless tool4d run cannot, so
+// Can this host decode a PNG into a picture? On a host without picture codecs
 // the picture-mode case is reported as skipped instead of failed.
 READ PICTURE FILE(Folder("/RESOURCES/demo").file("card.png").platformPath; $probe)
 $decodePng:=(Value type($probe)=Is picture) & (Picture size($probe)>0)

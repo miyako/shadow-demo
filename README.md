@@ -70,7 +70,7 @@ TOOL4D="/Applications/4D 21.3 LTS (100715)/tool4d.app/Contents/MacOS/tool4d" ./s
 `ShadowDemo_SelfTest` runs every preset through the component in file mode, asserts the
 envelope and the PNG written to disk, checks that a bad type comes back as an envelope
 rather than an exception, and reports the picture-mode case as *skipped* when the host
-cannot decode a PNG (a headless `tool4d` cannot). The JSON report lands in
+cannot decode a PNG at all. The JSON report lands in
 `output/selftest.json`.
 
 Run it with `--skip-onstartup --dataless`: the demo stores nothing, so no data file is

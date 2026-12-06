@@ -131,7 +131,7 @@ is cheap: the constructor only resolves the CLI path in `/RESOURCES/bin/`.
 
 ---
 
-## 6. Headless `tool4d` neither fetches dependencies nor decodes pictures
+## 6. Headless `tool4d` never fetches dependencies
 
 - `tool4d` prints `PackageManager Dependency 'shadow' cannot be found` on every run and
   fetches nothing, even though `Components/shadow.4dbase` is staged and the class store
@@ -143,9 +143,14 @@ is cheap: the constructor only resolves the CLI path in `/RESOURCES/bin/`.
 - A headless run needs `--dataless`; without it tool4d stops at
   `Data file … doesn't exist` and `--create-data` fails.
 
+Picture decoding itself is fine headless: once `READ PICTURE FILE` gets a platform
+path, `Resources/demo/card.png` decodes inside a `--dataless` run. The empty pictures in
+finding 4 were the posix path, not the headless host.
+
 **Consequence.** The acceptance run (`ShadowDemo_SelfTest`) asserts file-mode output
-(exit code, envelope, PNG size on disk) and reports the picture-mode case as *skipped*
-when the host cannot decode a PNG.
+(exit code, envelope, PNG size on disk) and keeps the picture-mode case as a
+`pictureDecode` flag, so a host without picture codecs reports *skipped* instead of a
+false failure.
 
 ---
 
