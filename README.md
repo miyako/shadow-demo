@@ -6,7 +6,7 @@ An interactive 4D form that drives [`miyako/shadow`](https://github.com/miyako/s
 the 4D component that wraps the Rust `shadow-cli` for generating six kinds of image
 shadow — and shows exactly what the component returns on every press.
 
-![Shadow Lab form](Documentation/images/shadowlab-form.png)
+![Shadow Lab running](Documentation/images/shadowlab-runtime.png)
 
 ## What the demo shows
 
@@ -39,6 +39,10 @@ cd shadow-demo
 
 Then open `Project/ShadowDemo.4DProject`. The `onStartup` method opens Shadow Lab; the
 window is reused if it is already open.
+
+The first launch shows a modal **syntax error** window while the component loads: choose
+続ける / *Continue* and the demo runs normally. It comes from the release itself, not
+from the demo — see finding 8 in [Documentation/findings.md](Documentation/findings.md).
 
 `scripts/stage_component.sh` is a one-off preparation step, not the normal way to use a
 dependency: `Project/Sources/dependencies.json` is the source of truth and the IDE fetches
@@ -86,6 +90,10 @@ validation. `scripts/stage_component.sh` applies
 to the staged copy so the demo runs against the released version instead of a private
 fork.
 
+A fourth defect is visible but harmless: the release's sources do not pass the
+compiler, so the IDE opens with a syntax-error window on the component (finding 8).
+Choose *Continue*; interpreted runs are unaffected and the acceptance run is the proof.
+
 Two further `0.3.1` defects are documented but not needed by this demo (it never calls
 picture mode and never sends a negative number): `generatePicture()` cannot work on any
 installed build, and negative numeric options are rejected by `clap`. All three are
@@ -103,6 +111,7 @@ Resources/demo/                       the demo subjects (card, badge, star, word
 scripts/stage_component.sh            fetch + patch the pinned component
 scripts/selftest.sh                   headless acceptance run
 scripts/make_assets.py                regenerates Resources/demo/*.png
+scripts/capture.sh                    regenerates the screenshot above (full 4D app)
 Documentation/findings.md             chokepoints, defects and workarounds found on the way
 ```
 

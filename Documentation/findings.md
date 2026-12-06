@@ -166,6 +166,34 @@ false failure.
 
 ---
 
+## 8. The pinned release does not compile, so the IDE reports a syntax error on open
+
+**Symptom.** Opening the demo in 4D 21.2 LTS (100694) raises a modal *シンタックスエラー*
+window as the component loads, pointing at
+`Generator._execute` line 68 (`$result:=This._decode(This._cli.execute(...); $command)`),
+the last line of that function. The dialog offers 詳細情報 / 編集 / 続ける / 閉じる, so it
+is a compiler diagnostic, not a runtime error, and the demo runs normally afterwards.
+
+**Cause.** It is inherent to the `0.3.1` sources: the same window appears with the
+untouched release, before the envelope patch of finding 1, and the reported line is
+above the patched region. The interpreter executes the same code without complaint,
+which is why `tool4d` acceptance runs are green and the IDE still complains.
+
+**Ruled out.**
+
+| Attempt | Result |
+| --- | --- |
+| stale `Project/DerivedData` | moved both projects' `DerivedData` aside, relaunched: same dialog |
+| optional `End function` terminators (16 inserted) | the error moves to `Generator:constructor` line 15, so the original structure is not the cause |
+| `4dlsp check-syntax` on the component project | only `550.3 function or property file is unexpected` warnings, no error |
+
+**Consequence.** Nothing for the demo logic, and the acceptance run proves it. It is
+cosmetic friction at launch and another reason to want a `0.3.2`; the demo's README says
+to choose 続ける/Continue. Do not "fix" the component by injecting `End function` or by
+compiling it: the interpreted path is the one the release was built and tested for.
+
+---
+
 ## What would make this demo simpler
 
 A `0.3.2` of `miyako/shadow` with findings 1, 2 and 3 fixed would let the demo drop

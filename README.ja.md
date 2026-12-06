@@ -6,7 +6,7 @@ Rust 製 `shadow-cli` を 4D コンポーネントに包んだ
 [`miyako/shadow`](https://github.com/miyako/shadow) を操作する 4D フォームです。
 6 種類のシャドウを生成しながら、コンポーネントが返す内容をそのまま画面に出します。
 
-![Shadow Lab のフォーム](Documentation/images/shadowlab-form.png)
+![動作中の Shadow Lab](Documentation/images/shadowlab-runtime.png)
 
 ## このデモで見せていること
 
@@ -38,6 +38,10 @@ cd shadow-demo
 
 そのうえで `Project/ShadowDemo.4DProject` を開きます。`onStartup` が Shadow Lab を
 表示し、すでに開いていれば既存ウィンドウを再利用します。
+
+初回起動時、コンポーネントの読み込み中に「シンタックスエラー」のダイアログが出ます。
+**続ける**を選べばデモは通常どおり動作します。原因はデモ側ではなくリリース側です
+（[Documentation/findings.md](Documentation/findings.md) の 8 番）。
 
 `scripts/stage_component.sh` は依存関係の通常の使い方ではなく、初回の準備手順です。
 依存関係の正は `Project/Sources/dependencies.json` で、IDE が自動取得します。この
@@ -83,6 +87,11 @@ PNG をデコードできない環境では、ピクチャモードのケース�
 [`Documentation/patches/shadow-0.3.1-envelope.patch`](Documentation/patches/shadow-0.3.1-envelope.patch)
 を適用し、プライベートなフォークではなくリリース版に対してデモが動くようにします。
 
+もう 1 件、目に見えるが実害のない不具合があります。リリースのソースがコンパイラを
+通らないため、IDE を開くとコンポーネントの「シンタックスエラー」ダイアログが出ます
+（8 番）。**続ける**を選んでください。インタープリタ実行には影響せず、自己テストが
+その証拠です。
+
 さらに 2 件の `0.3.1` の不具合を記録していますが、このデモでは使いません（ピクチャ
 モードを呼ばず、負の数値も送らないため）。`generatePicture()` はどのインストール済み
 ビルドでも動作せず、負の数値オプションは `clap` に拒否されます。3 件とも
@@ -100,6 +109,7 @@ Resources/demo/                       題材画像（card / badge / star / wordm
 scripts/stage_component.sh            固定リリースの取得とパッチ適用
 scripts/selftest.sh                   ヘッドレス自己テスト
 scripts/make_assets.py                Resources/demo/*.png の再生成
+scripts/capture.sh                    上のスクリーンショットの再取得（4D 本体を使用）
 Documentation/findings.md             途中で踏んだ制約・不具合・回避策
 ```
 
