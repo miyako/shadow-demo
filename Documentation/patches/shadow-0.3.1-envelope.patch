@@ -1,0 +1,15 @@
+--- a/shadow.4dbase/Project/Sources/Classes/Generator.4dm
++++ b/shadow.4dbase/Project/Sources/Classes/Generator.4dm
+@@ -320,10 +320,10 @@
+ 			If (Value type($payload.output)#Is text)
+ 				return $valid
+ 			End if
+-			If (((Value type($payload.width)=Is real) | (Value type($payload.width)=Is longint) | (Value type($payload.width)=Is integer)) & ($payload.width>0))
++			If (Not(((Value type($payload.width)=Is real) | (Value type($payload.width)=Is longint) | (Value type($payload.width)=Is integer)) & ($payload.width>0)))
+ 				return $valid
+ 			End if
+-			If (((Value type($payload.height)=Is real) | (Value type($payload.height)=Is longint) | (Value type($payload.height)=Is integer)) & ($payload.height>0))
++			If (Not(((Value type($payload.height)=Is real) | (Value type($payload.height)=Is longint) | (Value type($payload.height)=Is integer)) & ($payload.height>0)))
+ 				return $valid
+ 			End if
+ 		Else

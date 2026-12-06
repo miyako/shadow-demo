@@ -1,0 +1,169 @@
+# Findings
+
+What this demo ran into while wiring `miyako/shadow` `0.3.1` into a 4D project, in the
+order they were hit. Each item says what breaks, how it was proven, and what the demo
+does about it.
+
+Measured on macOS, 4D 21.2 LTS (100691 / 100694 / 100695), 21.3 LTS (100715) and
+21 R5 (100227).
+
+---
+
+## 1. `generate()` and `shadowOnly()` never succeed in 0.3.1 (component defect)
+
+**Symptom.** Every file-mode call returns
+
+```json
+{ "ok": false, "error": { "code": "invalid_protocol", "message": "Invalid CLI response envelope" } }
+```
+
+even though the CLI exits with status 0, writes a correct PNG and prints a valid
+envelope on stdout:
+
+```
+{"protocol":1,"ok":true,"output":"/var/folders/…/probe-out2.png","width":540,"height":380}
+```
+
+**Cause.** `_validEnvelope` in
+`shadow.4dbase/Project/Sources/Classes/Generator.4dm` guards the *valid* case instead of
+the invalid one for the two geometry fields:
+
+```4d
+If (((Value type($payload.width)=Is real) | … ) & ($payload.width>0))
+    return $valid          // $valid is False here: a good width is rejected
+End if
+```
+
+Width and height are always present in a successful `generate`/`shadow-only` envelope, so
+those two lines reject every response. `version()` and `capabilities()` are unaffected
+because they are validated before the `Case of`.
+
+**Fix.** Negate the two tests:
+`Documentation/patches/shadow-0.3.1-envelope.patch` (5 lines, applied automatically by
+`scripts/stage_component.sh`). With the patch all six shadow types pass.
+
+**Status.** Upstream defect; needs a `0.3.2` release. The demo pins `0.3.1` — the current
+release — and patches the staged copy so the run is honest about the dependency version.
+
+---
+
+## 2. Picture mode cannot work on any installed build (component defect)
+
+`generatePicture()` / `shadowOnlyPicture()` build their scratch path with
+
+```4d
+Get 4D folder(Temporary folder).file("shadow-out-"+Generate UUID+".png")
+```
+
+`Get 4D folder` is a legacy command: it returns **Text** (`Value type` = 2), not a
+`4D.Folder`, so `.file(…)` raises `-10716 Object or Collection Expected` before the CLI
+is launched. Verified with a two-line probe on 21.2 LTS, 21.3 LTS and 21 R5:
+
+```4d
+$temp:=Get 4D folder(Temporary folder)   // "Macintosh HD:Users:…:T:" — Value type 2
+```
+
+**Fix.** `Folder(Temporary folder; fk platform path).file(…)`, which returns a real
+`4D.Folder` (probe: `Folder(Temporary folder; fk platform path)` →
+`/var/folders/…/T/`).
+
+**Decision.** The demo does not use picture mode at all: it calls `generate()` and
+`shadowOnly()` with explicit input and output files. That keeps one component defect
+between the demo and a green run instead of two, and it is the only mode a headless run
+can verify (finding 6).
+
+---
+
+## 3. Negative numeric options cannot be passed (component defect)
+
+`_arguments` emits option values as separate tokens: `--light-x`, `-1`. `clap` parses
+`-1` as a flag and exits 2 with a two-line message:
+
+```
+error: unexpected argument '-1' found
+Usage: shadow-cli generate …
+```
+
+The component turns that into `invalid_protocol` / *"CLI error response must be one JSON
+line ending in LF"* — a misleading message for what is really an argument-quoting problem.
+Running the CLI by hand shows the same failure, and `--light-x=-1` works.
+
+**Decision.** The `perspective` preset uses positive light coordinates (`1 / 1 / 28`).
+Any demo that needs a negative offset must bypass the component or patch it to emit
+`--key=value`.
+
+---
+
+## 4. `READ PICTURE FILE` and `4D.File.picture` need a platform path
+
+On 21.2 LTS a posix path is accepted silently but yields an empty picture:
+
+| call | result |
+| --- | --- |
+| `READ PICTURE FILE("/tmp/out2.png"; $p)` | `Value type` 3, `Picture size` 0 |
+| `READ PICTURE FILE("Macintosh HD:tmp:out2.png"; $p)` | `Value type` 3, `Picture size` 18100 |
+| `File("/tmp/out2.png").picture` | `Value type` 3, `Picture size` 0 |
+
+`Picture size(picture)` also returned a byte count (18100) rather than the usual
+`"540x380"` text in this build, so `Picture size` is only usable as "non-zero = decoded".
+
+**Consequence for the demo.** `ShadowDemo_Render` and `ShadowDemo_Present` always pass
+`.platformPath` to `READ PICTURE FILE`; nothing reads a picture through dot notation.
+
+---
+
+## 5. A class instance cannot be cached in `Storage`
+
+The first draft cached the component instance:
+
+```4d
+Use (Storage)
+    Storage.shadowTool:=cs.Shadow.Generator.new($target)
+End use
+```
+
+Two errors, in order: `-10719 Shared Object needs a "Use" before altering a property`
+(then fixed) and `-10721 Not supported value type in a shared object` — class instances
+are not storable in a shared object.
+
+**Consequence for the demo.** `ShadowDemo_Tool` builds a fresh instance per render. That
+is cheap: the constructor only resolves the CLI path in `/RESOURCES/bin/`.
+
+---
+
+## 6. Headless `tool4d` neither fetches dependencies nor decodes pictures
+
+- `tool4d` prints `PackageManager Dependency 'shadow' cannot be found` on every run and
+  fetches nothing, even though `Components/shadow.4dbase` is staged and the class store
+  resolves. The message is cosmetic — `Value type(cs.Shadow)` is 38 (object) and the
+  component runs. Staging (`scripts/stage_component.sh`) is what makes a headless run
+  possible; the IDE would do the same when the project is opened.
+- `OB Keys(cs)` does **not** list component namespaces (only `DataStore`), so namespace
+  presence must be probed with `Value type(cs.Shadow)`.
+- A headless run needs `--dataless`; without it tool4d stops at
+  `Data file … doesn't exist` and `--create-data` fails.
+
+**Consequence.** The acceptance run (`ShadowDemo_SelfTest`) asserts file-mode output
+(exit code, envelope, PNG size on disk) and reports the picture-mode case as *skipped*
+when the host cannot decode a PNG.
+
+---
+
+## 7. Smaller chokepoints
+
+| Chokepoint | What happened | Resolution |
+| --- | --- | --- |
+| `Round($value)` | *"At least one parameter type does not match the prototype"* for a Text value | `Round(Num($value)*100)` |
+| `4dlsp` CLI | *"a relative --project path requires --workspace"* | `--workspace . --project Project/ShadowDemo.4DProject` |
+| `fourdform` preview | warned about a missing `styleSheets.css` | the form declares `"css"` nowhere; all styling is in the form JSON |
+| Form JSON inputs | single-line inputs rendered as multi-line fields | `"multiline": "no"` on every value input, `"fill": "transparent"` for the flat look |
+| `4D.File.getContent()` | returns `{ size }` (an object) in 21.x, not a Blob, so `$blob:=$file.getContent()` raises `-10716` | read sizes from `4D.File.size` |
+
+---
+
+## What would make this demo simpler
+
+A `0.3.2` of `miyako/shadow` with findings 1, 2 and 3 fixed would let the demo drop
+`Documentation/patches/`, call `generatePicture()` (no temporary files in demo code) and
+accept negative offsets. Bumping `Project/Sources/dependencies.json` and deleting the
+patch is the whole migration.

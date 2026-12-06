@@ -1,0 +1,954 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1160,
+	"windowMinHeight": 780,
+	"windowMaxWidth": 1160,
+	"windowMaxHeight": 780,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onTimer"
+	],
+	"windowTitle": "Shadow Lab",
+	"colorScheme": "light",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1160,
+					"height": 780,
+					"fill": "#F3F4F6"
+				},
+				"hdrBand": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1160,
+					"height": 64,
+					"fill": "#111827"
+				},
+				"appTitle": {
+					"type": "text",
+					"left": 24,
+					"top": 12,
+					"width": 620,
+					"height": 28,
+					"text": "Shadow Lab",
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF"
+				},
+				"appSub": {
+					"type": "text",
+					"left": 24,
+					"top": 41,
+					"width": 800,
+					"height": 16,
+					"text": "miyako/shadow  ·  shadow-cli behind cs.Shadow.Generator  ·  six shadow types, one form",
+					"fontSize": 11,
+					"stroke": "#9CA3AF"
+				},
+				"verInfo": {
+					"type": "input",
+					"left": 856,
+					"top": 22,
+					"width": 280,
+					"height": 18,
+					"dataSource": "Form.versionText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"multiline": "no",
+					"textAlign": "right",
+					"fontSize": 11,
+					"stroke": "#9CA3AF",
+					"fill": "#111827"
+				},
+				"panelCard": {
+					"type": "rectangle",
+					"left": 16,
+					"top": 80,
+					"width": 352,
+					"height": 660,
+					"fill": "#FFFFFF",
+					"stroke": "#E5E7EB",
+					"strokeWidth": 1,
+					"borderRadius": 10
+				},
+				"stageCard": {
+					"type": "rectangle",
+					"left": 376,
+					"top": 80,
+					"width": 768,
+					"height": 440,
+					"fill": "#FFFFFF",
+					"stroke": "#E5E7EB",
+					"strokeWidth": 1,
+					"borderRadius": 10
+				},
+				"lblType": {
+					"type": "text",
+					"left": 36,
+					"top": 96,
+					"width": 312,
+					"height": 14,
+					"text": "TYPE",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"dropType": {
+					"type": "dropdown",
+					"left": 36,
+					"top": 112,
+					"width": 312,
+					"height": 26,
+					"dataSource": "Form.type",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"drop",
+						"contact",
+						"curved",
+						"long",
+						"perspective",
+						"inner"
+					],
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/dropType.4dm",
+					"tooltip": "Six shadow styles; each one is a separate shadow-cli subcommand"
+				},
+				"lblSubject": {
+					"type": "text",
+					"left": 36,
+					"top": 148,
+					"width": 312,
+					"height": 14,
+					"text": "SUBJECT",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"dropSubject": {
+					"type": "dropdown",
+					"left": 36,
+					"top": 164,
+					"width": 312,
+					"height": 26,
+					"dataSource": "Form.subject",
+					"dataSourceTypeHint": "text",
+					"choiceList": [
+						"card",
+						"badge",
+						"star",
+						"wordmark",
+						"eyebrow"
+					],
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/dropSubject.4dm",
+					"tooltip": "PNG assets with an alpha channel: the shadow is cut from the alpha"
+				},
+				"lblBlur": {
+					"type": "text",
+					"left": 36,
+					"top": 204,
+					"width": 250,
+					"height": 14,
+					"text": "BLUR  σ (px)",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"valBlur": {
+					"type": "input",
+					"left": 300,
+					"top": 201,
+					"width": 48,
+					"height": 17,
+					"dataSource": "Form.blur",
+					"dataSourceTypeHint": "integer",
+					"textAlign": "right",
+					"fontSize": 10,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/valBlur.4dm"
+				},
+				"ruleBlur": {
+					"type": "ruler",
+					"left": 36,
+					"top": 218,
+					"width": 312,
+					"height": 20,
+					"dataSource": "Form.blur",
+					"dataSourceTypeHint": "integer",
+					"min": 0,
+					"max": 40,
+					"step": 1,
+					"showGraduations": false,
+					"focusable": true,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/ruleBlur.4dm",
+					"tooltip": "Drag, then release: the shadow is regenerated on mouse-up"
+				},
+				"lblOpacity": {
+					"type": "text",
+					"left": 36,
+					"top": 244,
+					"width": 250,
+					"height": 14,
+					"text": "OPACITY  (%)",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"valOpacity": {
+					"type": "input",
+					"left": 300,
+					"top": 241,
+					"width": 48,
+					"height": 17,
+					"dataSource": "Form.opacityPct",
+					"dataSourceTypeHint": "integer",
+					"textAlign": "right",
+					"fontSize": 10,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/valOpacity.4dm"
+				},
+				"ruleOpacity": {
+					"type": "ruler",
+					"left": 36,
+					"top": 258,
+					"width": 312,
+					"height": 20,
+					"dataSource": "Form.opacityPct",
+					"dataSourceTypeHint": "integer",
+					"min": 0,
+					"max": 100,
+					"step": 5,
+					"showGraduations": false,
+					"focusable": true,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/ruleOpacity.4dm",
+					"tooltip": "Drag, then release: the shadow is regenerated on mouse-up"
+				},
+				"lblOffset": {
+					"type": "text",
+					"left": 36,
+					"top": 284,
+					"width": 250,
+					"height": 14,
+					"text": "OFFSET  (x / y px)",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"valOffset": {
+					"type": "input",
+					"left": 300,
+					"top": 281,
+					"width": 48,
+					"height": 17,
+					"dataSource": "Form.offset",
+					"dataSourceTypeHint": "integer",
+					"textAlign": "right",
+					"fontSize": 10,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/valOffset.4dm"
+				},
+				"ruleOffset": {
+					"type": "ruler",
+					"left": 36,
+					"top": 298,
+					"width": 312,
+					"height": 20,
+					"dataSource": "Form.offset",
+					"dataSourceTypeHint": "integer",
+					"min": 0,
+					"max": 40,
+					"step": 1,
+					"showGraduations": false,
+					"focusable": true,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/ruleOffset.4dm",
+					"tooltip": "Drag, then release: the shadow is regenerated on mouse-up"
+				},
+				"lblAngle": {
+					"type": "text",
+					"left": 36,
+					"top": 324,
+					"width": 250,
+					"height": 14,
+					"text": "ANGLE  (long)",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"valAngle": {
+					"type": "input",
+					"left": 300,
+					"top": 321,
+					"width": 48,
+					"height": 17,
+					"dataSource": "Form.angle",
+					"dataSourceTypeHint": "integer",
+					"textAlign": "right",
+					"fontSize": 10,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/valAngle.4dm"
+				},
+				"ruleAngle": {
+					"type": "ruler",
+					"left": 36,
+					"top": 338,
+					"width": 312,
+					"height": 20,
+					"dataSource": "Form.angle",
+					"dataSourceTypeHint": "integer",
+					"min": 0,
+					"max": 360,
+					"step": 15,
+					"showGraduations": false,
+					"focusable": true,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/ruleAngle.4dm",
+					"tooltip": "Drag, then release: the shadow is regenerated on mouse-up"
+				},
+				"lblDepth": {
+					"type": "text",
+					"left": 36,
+					"top": 364,
+					"width": 250,
+					"height": 14,
+					"text": "DEPTH  (curved / light z)",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"valDepth": {
+					"type": "input",
+					"left": 300,
+					"top": 361,
+					"width": 48,
+					"height": 17,
+					"dataSource": "Form.depth",
+					"dataSourceTypeHint": "integer",
+					"textAlign": "right",
+					"fontSize": 10,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/valDepth.4dm"
+				},
+				"ruleDepth": {
+					"type": "ruler",
+					"left": 36,
+					"top": 378,
+					"width": 312,
+					"height": 20,
+					"dataSource": "Form.depth",
+					"dataSourceTypeHint": "integer",
+					"min": 0,
+					"max": 80,
+					"step": 1,
+					"showGraduations": false,
+					"focusable": true,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/ruleDepth.4dm",
+					"tooltip": "Drag, then release: the shadow is regenerated on mouse-up"
+				},
+				"lblColour": {
+					"type": "text",
+					"left": 36,
+					"top": 412,
+					"width": 150,
+					"height": 14,
+					"text": "SHADOW COLOUR",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"inpColour": {
+					"type": "input",
+					"left": 36,
+					"top": 428,
+					"width": 120,
+					"height": 24,
+					"dataSource": "Form.colour",
+					"dataSourceTypeHint": "text",
+					"placeholder": "#00000080",
+					"multiline": "no",
+					"fill": "transparent",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/inpColour.4dm",
+					"tooltip": "#RRGGBB or #RRGGBBAA"
+				},
+				"chkShadowOnly": {
+					"type": "checkbox",
+					"left": 204,
+					"top": 428,
+					"width": 150,
+					"height": 24,
+					"text": "Shadow only",
+					"dataSource": "Form.shadowOnly",
+					"dataSourceTypeHint": "boolean",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/chkShadowOnly.4dm",
+					"tooltip": "Swap the composite for the shadow layer alone"
+				},
+				"btnGenerate": {
+					"type": "button",
+					"left": 36,
+					"top": 468,
+					"width": 148,
+					"height": 30,
+					"text": "Generate",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnGenerate.4dm"
+				},
+				"btnBreak": {
+					"type": "button",
+					"left": 204,
+					"top": 468,
+					"width": 144,
+					"height": 30,
+					"text": "Break it",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnBreak.4dm",
+					"tooltip": "Sends type=glow: the CLI rejects it and the component returns ok:false"
+				},
+				"btnTour": {
+					"type": "button",
+					"left": 36,
+					"top": 510,
+					"width": 148,
+					"height": 30,
+					"text": "Auto tour ▶",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnTour.4dm",
+					"tooltip": "Cycles the six presets every 0.9 s"
+				},
+				"btnRandom": {
+					"type": "button",
+					"left": 204,
+					"top": 510,
+					"width": 144,
+					"height": 30,
+					"text": "Random",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnRandom.4dm"
+				},
+				"inpStatus": {
+					"type": "input",
+					"left": 36,
+					"top": 552,
+					"width": 312,
+					"height": 58,
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fontSize": 10,
+					"stroke": "#111827",
+					"fill": "transparent"
+				},
+				"poiTitle": {
+					"type": "text",
+					"left": 36,
+					"top": 624,
+					"width": 312,
+					"height": 14,
+					"text": "IN THIS DEMO",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"poi0": {
+					"type": "text",
+					"left": 36,
+					"top": 642,
+					"width": 312,
+					"height": 15,
+					"text": "· file in, file out: the demo hands over a 4D.File and reads the PNG back",
+					"fontSize": 10,
+					"stroke": "#6B7280"
+				},
+				"poi1": {
+					"type": "text",
+					"left": 36,
+					"top": 659,
+					"width": 312,
+					"height": 15,
+					"text": "· every press launches shadow-cli twice — composite and shadow layer",
+					"fontSize": 10,
+					"stroke": "#6B7280"
+				},
+				"poi2": {
+					"type": "text",
+					"left": 36,
+					"top": 676,
+					"width": 312,
+					"height": 15,
+					"text": "· rejections come back as {ok:false; error:{code; message}}, no error dialog",
+					"fontSize": 10,
+					"stroke": "#6B7280"
+				},
+				"poi3": {
+					"type": "text",
+					"left": 36,
+					"top": 693,
+					"width": 312,
+					"height": 15,
+					"text": "· the stage is the alpha PNG over a checker board; the two previews are the raw passes",
+					"fontSize": 10,
+					"stroke": "#6B7280"
+				},
+				"picChecker": {
+					"type": "input",
+					"left": 396,
+					"top": 100,
+					"width": 728,
+					"height": 400,
+					"dataSource": "Form.checker",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"picStage": {
+					"type": "input",
+					"left": 396,
+					"top": 100,
+					"width": 728,
+					"height": 400,
+					"dataSource": "Form.stagePicture",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"lblSubjectPrev": {
+					"type": "text",
+					"left": 396,
+					"top": 516,
+					"width": 150,
+					"height": 14,
+					"text": "SUBJECT  (alpha)",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"lblShadowPrev": {
+					"type": "text",
+					"left": 556,
+					"top": 516,
+					"width": 150,
+					"height": 14,
+					"text": "SHADOW LAYER",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"picSubject": {
+					"type": "input",
+					"left": 396,
+					"top": 532,
+					"width": 150,
+					"height": 100,
+					"dataSource": "Form.subjectPicture",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"picShadow": {
+					"type": "input",
+					"left": 556,
+					"top": 532,
+					"width": 150,
+					"height": 100,
+					"dataSource": "Form.shadowPicture",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"infoTitle": {
+					"type": "text",
+					"left": 726,
+					"top": 516,
+					"width": 398,
+					"height": 14,
+					"text": "WHAT THE COMPONENT RETURNED",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF"
+				},
+				"inpInfo": {
+					"type": "input",
+					"left": 726,
+					"top": 532,
+					"width": 398,
+					"height": 118,
+					"dataSource": "Form.infoText",
+					"dataSourceTypeHint": "text",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fontSize": 10,
+					"stroke": "#111827",
+					"fill": "transparent"
+				},
+				"lblGalDrop": {
+					"type": "text",
+					"left": 396,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "DROP",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF",
+					"textAlign": "center"
+				},
+				"picGalDrop": {
+					"type": "input",
+					"left": 396,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"dataSource": "Form.galDrop",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"lblGalContact": {
+					"type": "text",
+					"left": 519,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "CONTACT",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF",
+					"textAlign": "center"
+				},
+				"picGalContact": {
+					"type": "input",
+					"left": 519,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"dataSource": "Form.galContact",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"lblGalCurved": {
+					"type": "text",
+					"left": 642,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "CURVED",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF",
+					"textAlign": "center"
+				},
+				"picGalCurved": {
+					"type": "input",
+					"left": 642,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"dataSource": "Form.galCurved",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"lblGalLong": {
+					"type": "text",
+					"left": 765,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "LONG",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF",
+					"textAlign": "center"
+				},
+				"picGalLong": {
+					"type": "input",
+					"left": 765,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"dataSource": "Form.galLong",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"lblGalPerspective": {
+					"type": "text",
+					"left": 888,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "PERSPECTIVE",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF",
+					"textAlign": "center"
+				},
+				"picGalPerspective": {
+					"type": "input",
+					"left": 888,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"dataSource": "Form.galPerspective",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"lblGalInner": {
+					"type": "text",
+					"left": 1011,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "INNER",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"stroke": "#9CA3AF",
+					"textAlign": "center"
+				},
+				"picGalInner": {
+					"type": "input",
+					"left": 1011,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"dataSource": "Form.galInner",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"multiline": "no"
+				},
+				"btnGalDrop": {
+					"type": "button",
+					"left": 396,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"text": "",
+					"style": "flat",
+					"borderStyle": "none",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/galBtn.4dm",
+					"tooltip": "Apply the drop preset"
+				},
+				"btnGalContact": {
+					"type": "button",
+					"left": 519,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"text": "",
+					"style": "flat",
+					"borderStyle": "none",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/galBtn.4dm",
+					"tooltip": "Apply the contact preset"
+				},
+				"btnGalCurved": {
+					"type": "button",
+					"left": 642,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"text": "",
+					"style": "flat",
+					"borderStyle": "none",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/galBtn.4dm",
+					"tooltip": "Apply the curved preset"
+				},
+				"btnGalLong": {
+					"type": "button",
+					"left": 765,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"text": "",
+					"style": "flat",
+					"borderStyle": "none",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/galBtn.4dm",
+					"tooltip": "Apply the long preset"
+				},
+				"btnGalPerspective": {
+					"type": "button",
+					"left": 888,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"text": "",
+					"style": "flat",
+					"borderStyle": "none",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/galBtn.4dm",
+					"tooltip": "Apply the perspective preset"
+				},
+				"btnGalInner": {
+					"type": "button",
+					"left": 1011,
+					"top": 684,
+					"width": 112,
+					"height": 70,
+					"text": "",
+					"style": "flat",
+					"borderStyle": "none",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/galBtn.4dm",
+					"tooltip": "Apply the inner preset"
+				}
+			}
+		}
+	]
+}

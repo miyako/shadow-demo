@@ -1,0 +1,9 @@
+{
+	"version": 2100,
+	"dependencies": {
+		"shadow": {
+			"github": "miyako/shadow",
+			"version": "0.3.1"
+		}
+	}
+}

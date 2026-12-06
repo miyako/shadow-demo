@@ -1,0 +1,114 @@
+# Shadow Lab — `miyako/shadow` の 4D デモ
+
+[English](README.md) | **日本語**
+
+Rust 製 `shadow-cli` を 4D コンポーネントに包んだ
+[`miyako/shadow`](https://github.com/miyako/shadow) を操作する 4D フォームです。
+6 種類のシャドウを生成しながら、コンポーネントが返す内容をそのまま画面に出します。
+
+![Shadow Lab のフォーム](Documentation/images/shadowlab-form.png)
+
+## このデモで見せていること
+
+| 見どころ | 画面上の場所 |
+| --- | --- |
+| `drop` / `contact` / `curved` / `long` / `perspective` / `inner` の 6 種類 | `TYPE` ドロップダウンと下部のプリセット・ギャラリー |
+| ルーラーは数値を書いているだけ — その数値がそのまま CLI のオプションになる | `BLUR σ` / `OPACITY` / `OFFSET` / `ANGLE` / `DEPTH` / `SHADOW COLOUR` |
+| 1 回の操作で 2 パス（合成画像と影レイヤー単体） | ステージ画像と `SUBJECT (alpha)` / `SHADOW LAYER` プレビュー |
+| 結果はブラックボックスではなく封筒（`ok` / `width` / `height` / 所要時間 / 送ったオプション JSON） | `WHAT THE COMPONENT RETURNED` パネル |
+| エラーはダイアログではなくデータ（`type: glow` は `{ok:false; error:{code:"E_ARGS"; message}}`） | `Break it` |
+| 押すたびにプロセスが起動する — そのコストを隠さず表示 | ステータス行 |
+| プリセットを順に流す簡易ツアー | `Auto tour` / `Random` / ギャラリーのボタン（`SET TIMER`） |
+
+フォームはライトテーマ固定・1160 × 780 の固定サイズです。UI 文言は英語のみです
+（影の種類名やオプション名は CLI の語彙であり、翻訳対象にしていません）。
+
+## 必要なもの
+
+- 4D 21.x（21.2 LTS 100694 / 21.3 LTS 100715 で確認）
+- ヘッドレス自己テストを使う場合は同じインストールの `tool4d`
+
+## IDE で開く
+
+```bash
+git clone https://github.com/miyako/shadow-demo.git
+cd shadow-demo
+./scripts/stage_component.sh     # 固定したリリースを配置（+ パッチ、下記参照）
+```
+
+そのうえで `Project/ShadowDemo.4DProject` を開きます。`onStartup` が Shadow Lab を
+表示し、すでに開いていれば既存ウィンドウを再利用します。
+
+`scripts/stage_component.sh` は依存関係の通常の使い方ではなく、初回の準備手順です。
+依存関係の正は `Project/Sources/dependencies.json` で、IDE が自動取得します。この
+スクリプトが必要なのは、リリース `0.3.1` が「成功を返す」ために 5 行の修正を要する
+ためです（下記「既知の問題」と [Documentation/findings.md](Documentation/findings.md)
+を参照）。固定バージョンを上げたときは再実行してください。
+
+## ヘッドレス自己テスト
+
+```bash
+./scripts/selftest.sh                    # /Applications から tool4d を探す
+TOOL4D="/Applications/4D 21.3 LTS (100715)/tool4d.app/Contents/MacOS/tool4d" ./scripts/selftest.sh
+```
+
+```
+  ok   generate/drop                   18486
+  ok   generate/contact                57345
+  ok   generate/curved                 21926
+  ok   generate/long                   34113
+  ok   generate/perspective            25339
+  ok   generate/inner                  44546
+  ok   shadowOnly/drop                 18046
+  ok   reject/glow                           invalid --type: unknown shadow type: glow
+  ok   generatePicture/drop
+
+0.3.1 | 9 cases | failed 0 | 324 ms
+```
+
+`ShadowDemo_SelfTest` は全プリセットをファイルモードで実行し、封筒と書き出された PNG
+を検査し、不正な種類が例外ではなく封筒として返ることを確認します。ヘッドレス環境が
+PNG をデコードできない場合（＝ヘッドレス `tool4d`）は、ピクチャモードのケースを
+*skipped* として報告します。JSON レポートは `output/selftest.json` に出力されます。
+
+`--skip-onstartup --dataless` で実行します。デモはデータを保存しないためデータ
+ファイルは不要です。
+
+## 既知の問題: 固定したリリースはそのままでは成功しない
+
+`miyako/shadow` `0.3.1`（現行リリース）は、成功した `generate()` / `shadowOnly()` を
+すべて `invalid_protocol / "Invalid CLI response envelope"` で拒否します。
+`_validEnvelope` の幅・高さの検査が反転しており、正しい封筒が検証を通りません。
+`scripts/stage_component.sh` は配置したコピーに
+[`Documentation/patches/shadow-0.3.1-envelope.patch`](Documentation/patches/shadow-0.3.1-envelope.patch)
+を適用し、プライベートなフォークではなくリリース版に対してデモが動くようにします。
+
+さらに 2 件の `0.3.1` の不具合を記録していますが、このデモでは使いません（ピクチャ
+モードを呼ばず、負の数値も送らないため）。`generatePicture()` はどのインストール済み
+ビルドでも動作せず、負の数値オプションは `clap` に拒否されます。3 件とも
+[Documentation/findings.md](Documentation/findings.md) にまとめています。
+
+## プロジェクト構成
+
+```
+Project/ShadowDemo.4DProject          プロジェクトファイル（compatibilityVersion 2100）
+Project/Sources/dependencies.json     依存関係の宣言（miyako/shadow 0.3.1）
+Project/Sources/Forms/ShadowLab/      唯一のフォーム（form.4DForm + method + ObjectMethods）
+Project/Sources/Methods/              ShadowDemo_* ヘルパーと起動メソッド ShadowLab_Open
+Project/Sources/DatabaseMethods/onStartup.4dm
+Resources/demo/                       題材画像（card / badge / star / wordmark / eyebrow）
+scripts/stage_component.sh            固定リリースの取得とパッチ適用
+scripts/selftest.sh                   ヘッドレス自己テスト
+scripts/make_assets.py                Resources/demo/*.png の再生成
+Documentation/findings.md             途中で踏んだ制約・不具合・回避策
+```
+
+すべての UI 操作は `ShadowDemo_Apply` に集約されます。オプションの組み立て
+（`ShadowDemo_Options`）、レンダリング（`ShadowDemo_Render`）、表示
+（`ShadowDemo_Present` / `ShadowDemo_Describe`）の順に流れます。ヘッドレス自己テストも
+同じ `ShadowDemo_Render` をファイルモードで呼ぶため、フォームとテストが乖離しません。
+
+## クレジットとライセンス
+
+`miyako/shadow` と `shadow-cli` は MIT ライセンス（© Keisuke Miyako）。このデモ
+プロジェクトも MIT ライセンスです — [LICENSE](LICENSE) を参照してください。
