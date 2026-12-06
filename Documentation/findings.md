@@ -158,7 +158,7 @@ false failure.
 
 | Chokepoint | What happened | Resolution |
 | --- | --- | --- |
-| `Round($value)` | *"At least one parameter type does not match the prototype"* for a Text value | `Round(Num($value)*100)` |
+| `Round($value)` | the interpreter accepted it, so the first fix (`Round(Num($value)*100)`) looked right; the **compiler** then said *"Missing parameters."* — one-argument `Round` does not pass the 21.x prototype | `Round(Num($value)*100; 0)` |
 | `4dlsp` CLI | *"a relative --project path requires --workspace"* | `--workspace . --project Project/ShadowDemo.4DProject` |
 | `fourdform` preview | warned about a missing `styleSheets.css` | the form declares `"css"` nowhere; all styling is in the form JSON |
 | Form JSON inputs | single-line inputs rendered as multi-line fields | `"multiline": "no"` on every value input, `"fill": "transparent"` for the flat look |
@@ -191,6 +191,55 @@ which is why `tool4d` acceptance runs are green and the IDE still complains.
 cosmetic friction at launch and another reason to want a `0.3.2`; the demo's README says
 to choose 続ける/Continue. Do not "fix" the component by injecting `End function` or by
 compiling it: the interpreted path is the one the release was built and tested for.
+
+---
+
+## 9. `Value type(...)=Is number` is always false — and only the compiler says so
+
+**Symptom.** None at first. Every preset press left the five parameter fields at their
+defaults (blur 10, opacity 40 %, offset 8), while the stage picture was rendered from the
+preset's own options. The rulers therefore disagreed with the picture, and any nudge of a
+ruler afterwards sent default-derived numbers.
+
+**Cause.** `Is number` is not a `Value type` constant. The undefined constant evaluates to
+`0`, no `Value type` code is `0`, so `Value type($v)=Is number` is *always false* (written
+as `#` it is always true — the variant that the `4dlang` pitfalls file warns about, but the
+`=` form has the opposite failure and no warning). Six guards in `ShadowDemo_Fields` were
+written that way.
+
+**Why it survived my own verification.** Three separate misses, in order of severity:
+
+1. I never ran the compiler. I used `4dlsp check-syntax` (39 files, 0 diagnostics) and
+   treated that as "syntax checked". `check-syntax` and `validate` stay silent on
+   undeclared variables — the `4dcli` skill says so explicitly, in the section I had
+   already read. `Compile project` reports all six lines in one pass.
+2. I read the evidence and did not check it. The OCR of my own capture printed
+   `10`, `40`, `8` for a `drop` preset whose options are blur 18, 35 %, offset 12. Both
+   sets of numbers were in front of me — the capture and `ShadowDemo_Presets` — and the
+   comparison was the one step I skipped.
+3. The acceptance run only exercised the render path. `ShadowDemo_SelfTest` checked pixels
+   and envelopes, never the preset → field mapping, which is the only part of the UI the
+   headless run could have covered.
+
+**Fix.** `ShadowDemo_Fields` tests `Is real | Is longint | Is integer` explicitly.
+`ShadowDemo_SelfTest` gained `fields/presets`, which asserts the six presets' field values
+literally (18/35/12/45/20 for `drop`, and so on) rather than mirroring the implementation,
+and fails on mismatch with the value it got and the value it wanted:
+
+```
+FAIL fields/presets   drop.blur got 10 want 18; contact.blur got 10 want 8; ...
+```
+
+Verified by mutation: restoring one `Is number` guard makes exactly that case fail.
+`scripts/compile.sh` now runs `Compile project` and `scripts/selftest.sh` runs it before the
+runtime cases, so the compiler, not my reading, is the gate.
+
+**Two facts worth keeping.** `Compile project` under `tool4d` *does* resolve the component's
+class store once `Components/` is staged (0 errors, `success:true` on 21.2 LTS 100694 and
+21.3 LTS 100715) — the `4dcli` skill warns that it cannot, which is true for some builds but
+not this one, so the compile pass is worth attempting in a host project with a dependency.
+And a compile report is only evidence if it is fresh: `success` is `false` in a report the
+run never rewrote, which is why `scripts/compile.sh` deletes `output/compile.json` first.
 
 ---
 

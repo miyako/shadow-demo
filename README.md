@@ -53,9 +53,17 @@ before it can report success at all — see **Known issue** below and
 ## Headless acceptance run
 
 ```bash
-./scripts/selftest.sh                    # finds tool4d in /Applications
+./scripts/selftest.sh                    # compile check + runtime cases
+./scripts/compile.sh                     # the compile check alone
+SKIP_COMPILE=1 ./scripts/selftest.sh     # runtime cases only
 TOOL4D="/Applications/4D 21.3 LTS (100715)/tool4d.app/Contents/MacOS/tool4d" ./scripts/selftest.sh
 ```
+
+`scripts/compile.sh` runs `Compile project` first, because that is the only pass that
+reports some defects — the interpreter and `4dlsp check-syntax` both accept undeclared
+variables such as `Value type($v)=Is number`, `Round` with one parameter, or a form
+variable without a `Compiler` method. It is not optional politeness: finding 9 in
+`Documentation/findings.md` is a silent wrong-answer bug that only the compiler showed.
 
 ```
   ok   generate/drop                   18486
@@ -67,13 +75,17 @@ TOOL4D="/Applications/4D 21.3 LTS (100715)/tool4d.app/Contents/MacOS/tool4d" ./s
   ok   shadowOnly/drop                 18046
   ok   reject/glow                           invalid --type: unknown shadow type: glow
   ok   generatePicture/drop
+  ok   fields/presets
 
-0.3.1 | 9 cases | failed 0 | 324 ms
+compile success=True errors=0 warnings=0
+
+0.3.1 | 10 cases | failed 0 | 126 ms
 ```
 
 `ShadowDemo_SelfTest` runs every preset through the component in file mode, asserts the
 envelope and the PNG written to disk, checks that a bad type comes back as an envelope
-rather than an exception, and reports the picture-mode case as *skipped* when the host
+rather than an exception, asserts the preset → field mapping numerically (`fields/presets`),
+and reports the picture-mode case as *skipped* when the host
 cannot decode a PNG at all. The JSON report lands in
 `output/selftest.json`.
 
@@ -109,7 +121,8 @@ Project/Sources/Methods/              ShadowDemo_* helpers, ShadowLab_Open (star
 Project/Sources/DatabaseMethods/onStartup.4dm
 Resources/demo/                       the demo subjects (card, badge, star, wordmark, eyebrow)
 scripts/stage_component.sh            fetch + patch the pinned component
-scripts/selftest.sh                   headless acceptance run
+scripts/compile.sh                    whole-project compile check
+scripts/selftest.sh                   compile check + headless acceptance run
 scripts/make_assets.py                regenerates Resources/demo/*.png
 scripts/capture.sh                    regenerates the screenshot above (full 4D app)
 Documentation/findings.md             chokepoints, defects and workarounds found on the way

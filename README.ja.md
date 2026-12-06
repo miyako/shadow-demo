@@ -52,9 +52,17 @@ cd shadow-demo
 ## ヘッドレス自己テスト
 
 ```bash
-./scripts/selftest.sh                    # /Applications から tool4d を探す
+./scripts/selftest.sh                    # コンパイル検査 + 実行時ケース
+./scripts/compile.sh                     # コンパイル検査のみ
+SKIP_COMPILE=1 ./scripts/selftest.sh     # 実行時ケースのみ
 TOOL4D="/Applications/4D 21.3 LTS (100715)/tool4d.app/Contents/MacOS/tool4d" ./scripts/selftest.sh
 ```
+
+`scripts/compile.sh` が先に `Compile project` を実行します。インタープリタも
+`4dlsp check-syntax` も見逃す不具合（`Value type($v)=Is number` のような未定義の
+変数、引数 1 つの `Round`、`Compiler` メソッドの無いフォーム変数など）を報告するのは
+このパスだけです。findings.md の 9 番は、コンパイラだけが示した「静かに間違った値を
+返す」不具合です。
 
 ```
   ok   generate/drop                   18486
@@ -66,12 +74,16 @@ TOOL4D="/Applications/4D 21.3 LTS (100715)/tool4d.app/Contents/MacOS/tool4d" ./s
   ok   shadowOnly/drop                 18046
   ok   reject/glow                           invalid --type: unknown shadow type: glow
   ok   generatePicture/drop
+  ok   fields/presets
 
-0.3.1 | 9 cases | failed 0 | 324 ms
+compile success=True errors=0 warnings=0
+
+0.3.1 | 10 cases | failed 0 | 126 ms
 ```
 
 `ShadowDemo_SelfTest` は全プリセットをファイルモードで実行し、封筒と書き出された PNG
-を検査し、不正な種類が例外ではなく封筒として返ることを確認します。ヘッドレス環境が
+を検査し、不正な種類が例外ではなく封筒として返ることを確認し、プリセット → 入力欄の
+対応を数値で照合します（`fields/presets`）。ヘッドレス環境が
 PNG をデコードできない環境では、ピクチャモードのケースを
 *skipped* として報告します。JSON レポートは `output/selftest.json` に出力されます。
 
@@ -107,7 +119,8 @@ Project/Sources/Methods/              ShadowDemo_* ヘルパーと起動メソ�
 Project/Sources/DatabaseMethods/onStartup.4dm
 Resources/demo/                       題材画像（card / badge / star / wordmark / eyebrow）
 scripts/stage_component.sh            固定リリースの取得とパッチ適用
-scripts/selftest.sh                   ヘッドレス自己テスト
+scripts/compile.sh                    プロジェクト全体のコンパイル検査
+scripts/selftest.sh                   コンパイル検査 + ヘッドレス自己テスト
 scripts/make_assets.py                Resources/demo/*.png の再生成
 scripts/capture.sh                    上のスクリーンショットの再取得（4D 本体を使用）
 Documentation/findings.md             途中で踏んだ制約・不具合・回避策

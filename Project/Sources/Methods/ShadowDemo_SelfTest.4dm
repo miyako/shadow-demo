@@ -12,6 +12,11 @@ var $tool : Object
 var $start : Integer
 var $decodePng : Boolean
 var $probe : Picture
+var $expected : Collection
+var $fails : Collection
+var $got : Object
+var $i : Integer
+var $key : Text
 
 $presets:=ShadowDemo_Presets()
 $cases:=[]
@@ -59,11 +64,39 @@ $cases.push(New object( \
 "case"; "generatePicture/drop"; \
 "ok"; (Bool($render.ok) & $decodePng); \
 "skipped"; (Bool($render.ok) & (Not($decodePng))); \
-"note"; Choose($decodePng; ""; "host cannot decode PNG into a picture (headless tool4d)"); \
+"note"; Choose($decodePng; ""; "host cannot decode PNG into a picture (no picture codecs)"); \
 "width"; $render.width; \
 "height"; $render.height; \
 "ms"; $render.ms; \
 "error"; $render.error))
+
+// Preset -> form fields. This is the one place a silent wrong-answer bug
+// lived: `Value type($v)=Is number` is always false, so every field kept its
+// default and the rulers disagreed with the picture. Only the compiler reported
+// it (Documentation/findings.md, finding 9), so the acceptance run asserts the
+// numbers literally instead of mirroring the implementation.
+$expected:=New collection( \
+New object("type"; "drop"; "blur"; 18; "opacityPct"; 35; "offset"; 12; "angle"; 45; "depth"; 20); \
+New object("type"; "contact"; "blur"; 8; "opacityPct"; 55; "offset"; 8; "angle"; 45; "depth"; 20); \
+New object("type"; "curved"; "blur"; 6; "opacityPct"; 45; "offset"; 8; "angle"; 45; "depth"; 28); \
+New object("type"; "long"; "blur"; 10; "opacityPct"; 30; "offset"; 8; "angle"; 45; "depth"; 20); \
+New object("type"; "perspective"; "blur"; 8; "opacityPct"; 45; "offset"; 8; "angle"; 45; "depth"; 28); \
+New object("type"; "inner"; "blur"; 14; "opacityPct"; 65; "offset"; 6; "angle"; 45; "depth"; 20))
+
+$fails:=[]
+For ($i; 0; $expected.length-1)
+	$got:=ShadowDemo_Fields($presets[$i].options)
+	For each ($key; New collection("blur"; "opacityPct"; "offset"; "angle"; "depth"))
+		If (Num($got[$key])#Num($expected[$i][$key]))
+			$fails.push(String($expected[$i].type)+"."+$key+" got "+String($got[$key])+" want "+String($expected[$i][$key]))
+		End if 
+	End for each 
+End for 
+
+$cases.push(New object( \
+"case"; "fields/presets"; \
+"ok"; ($fails.length=0); \
+"error"; Choose(($fails.length=0); Null; $fails.join("; "))))
 
 $tool:=ShadowDemo_Tool()
 
