@@ -1,0 +1,60 @@
+/* styleSheets.css — Shadow Lab
+ *
+ * The chrome follows the system appearance. The stage does not: everything that
+ * sits under a rendered picture keeps the light colours defined in
+ * form.4DForm, because the subject of this demo is a soft, near-black shadow
+ * and a shadow can only be judged against a substrate that does not move.
+ * Pinned light: hdrBand / appTitle / appSub / verInfo (brand band), stageCard,
+ * and the white plate behind every gallery thumbnail — that plate is part of the
+ * rendered PNG (`background: #FFFFFF`), so it does not depend on this file.
+ *
+ * Colours for these classes are defined once per appearance. A value written
+ * directly in form.4DForm always beats a stylesheet rule, so the properties
+ * below were removed from the JSON rather than overridden here.
+ */
+
+@media (prefers-color-scheme: light) {
+	.page {
+		fill: #F3F4F6;
+	}
+
+	.card {
+		fill: #FFFFFF;
+		stroke: #E5E7EB;
+	}
+
+	.caption {
+		stroke: #9CA3AF;
+	}
+
+	.hint {
+		stroke: #6B7280;
+	}
+
+	.field {
+		stroke: #111827;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.page {
+		fill: #15171C;
+	}
+
+	.card {
+		fill: #1E2128;
+		stroke: #2C3038;
+	}
+
+	.caption {
+		stroke: #9099A6;
+	}
+
+	.hint {
+		stroke: #A6ADB8;
+	}
+
+	.field {
+		stroke: #F2F3F5;
+	}
+}

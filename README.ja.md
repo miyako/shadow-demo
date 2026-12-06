@@ -12,16 +12,35 @@ Rust 製 `shadow-cli` を 4D コンポーネントに包んだ
 
 | 見どころ | 画面上の場所 |
 | --- | --- |
-| `drop` / `contact` / `curved` / `long` / `perspective` / `inner` の 6 種類 | `TYPE` ドロップダウンと下部のプリセット・ギャラリー |
+| `drop` / `contact` / `curved` / `long` / `perspective` / `inner` の 6 種類 | `TYPE` ドロップダウンと下部のプリセット・ギャラリー（参照用で、クリック対象ではありません） |
 | ルーラーは数値を書いているだけ — その数値がそのまま CLI のオプションになる | `BLUR σ` / `OPACITY` / `OFFSET` / `ANGLE` / `DEPTH` / `SHADOW COLOUR` |
 | 1 回の操作で 2 パス（合成画像と影レイヤー単体） | ステージ画像と `SUBJECT (alpha)` / `SHADOW LAYER` プレビュー |
 | 結果はブラックボックスではなく封筒（`ok` / `width` / `height` / 所要時間 / 送ったオプション JSON） | `WHAT THE COMPONENT RETURNED` パネル |
 | エラーはダイアログではなくデータ（`type: glow` は `{ok:false; error:{code:"E_ARGS"; message}}`） | `Break it` |
 | 押すたびにプロセスが起動する — そのコストを隠さず表示 | ステータス行 |
-| プリセットを順に流す簡易ツアー | `Auto tour` / `Random` / ギャラリーのボタン（`SET TIMER`） |
+| プリセットを順に流す簡易ツアー | `Auto tour` / `Random` / `SET TIMER` |
+| 外観: 画面の余白やカードは OS のライト／ダークに追随し、影を描くステージは追随しない | `Project/Sources/styleSheets.css`（下記） |
 
-フォームはライトテーマ固定・1160 × 780 の固定サイズです。UI 文言は英語のみです
+フォームは 1160 × 780 の固定サイズです。UI 文言は英語のみです
 （影の種類名やオプション名は CLI の語彙であり、翻訳対象にしていません）。
+
+## 外観（ライト／ダーク）
+
+ウィンドウの外観は macOS のライト／ダーク設定に追随します。ページ・カード・キャプション・
+入力欄の色は `Project/Sources/styleSheets.css` の `prefers-color-scheme` で定義し、フォームの
+`colorScheme` プロパティは設定しないまま（＝ OS に従う）にしています。どちらの分岐を使うかは
+4D が**フォームを開いた時点**で決めるため、外観の変更は次にフォームを開いたときから反映されます。
+
+次の 2 か所だけは、どちらの外観でもライト（白）に固定しています。そこに載るのは「ほぼ黒い影」で、
+影そのものを判断できる下地が必要だからです。
+
+- 描画ステージ（`#FFFFFF`）— ダークな枠の中のダークな影は、このデモが測っているものを見えなくします
+- 下部の 6 つのサムネイル — それぞれ `background: #FFFFFF` で描画するので、下地は画像と一緒に運ばれ、
+  背後のパネル色に依存しません
+
+| ライト | ダーク |
+| --- | --- |
+| ![ライト外観の Shadow Lab](Documentation/images/shadowlab-runtime.png) | ![ダーク外観の Shadow Lab](Documentation/images/shadowlab-runtime-dark.png) |
 
 ## 必要なもの
 

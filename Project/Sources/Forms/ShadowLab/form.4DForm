@@ -17,7 +17,6 @@
 		"onTimer"
 	],
 	"windowTitle": "Shadow Lab",
-	"colorScheme": "light",
 	"destination": "detailScreen",
 	"method": "method.4dm",
 	"pages": [
@@ -32,7 +31,7 @@
 					"top": 0,
 					"width": 1160,
 					"height": 780,
-					"fill": "#F3F4F6"
+					"class": "page"
 				},
 				"hdrBand": {
 					"type": "rectangle",
@@ -87,10 +86,9 @@
 					"top": 80,
 					"width": 352,
 					"height": 660,
-					"fill": "#FFFFFF",
-					"stroke": "#E5E7EB",
 					"strokeWidth": 1,
-					"borderRadius": 10
+					"borderRadius": 10,
+					"class": "card"
 				},
 				"stageCard": {
 					"type": "rectangle",
@@ -112,7 +110,7 @@
 					"text": "TYPE",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"dropType": {
 					"type": "dropdown",
@@ -145,7 +143,7 @@
 					"text": "SUBJECT",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"dropSubject": {
 					"type": "dropdown",
@@ -177,7 +175,7 @@
 					"text": "BLUR  σ (px)",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"valBlur": {
 					"type": "input",
@@ -196,7 +194,8 @@
 					"events": [
 						"onDataChange"
 					],
-					"method": "ObjectMethods/valBlur.4dm"
+					"method": "ObjectMethods/valBlur.4dm",
+					"class": "field"
 				},
 				"ruleBlur": {
 					"type": "ruler",
@@ -226,7 +225,7 @@
 					"text": "OPACITY  (%)",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"valOpacity": {
 					"type": "input",
@@ -245,7 +244,8 @@
 					"events": [
 						"onDataChange"
 					],
-					"method": "ObjectMethods/valOpacity.4dm"
+					"method": "ObjectMethods/valOpacity.4dm",
+					"class": "field"
 				},
 				"ruleOpacity": {
 					"type": "ruler",
@@ -275,7 +275,7 @@
 					"text": "OFFSET  (x / y px)",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"valOffset": {
 					"type": "input",
@@ -294,7 +294,8 @@
 					"events": [
 						"onDataChange"
 					],
-					"method": "ObjectMethods/valOffset.4dm"
+					"method": "ObjectMethods/valOffset.4dm",
+					"class": "field"
 				},
 				"ruleOffset": {
 					"type": "ruler",
@@ -324,7 +325,7 @@
 					"text": "ANGLE  (long)",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"valAngle": {
 					"type": "input",
@@ -343,7 +344,8 @@
 					"events": [
 						"onDataChange"
 					],
-					"method": "ObjectMethods/valAngle.4dm"
+					"method": "ObjectMethods/valAngle.4dm",
+					"class": "field"
 				},
 				"ruleAngle": {
 					"type": "ruler",
@@ -373,7 +375,7 @@
 					"text": "DEPTH  (curved / light z)",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"valDepth": {
 					"type": "input",
@@ -392,7 +394,8 @@
 					"events": [
 						"onDataChange"
 					],
-					"method": "ObjectMethods/valDepth.4dm"
+					"method": "ObjectMethods/valDepth.4dm",
+					"class": "field"
 				},
 				"ruleDepth": {
 					"type": "ruler",
@@ -422,7 +425,7 @@
 					"text": "SHADOW COLOUR",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"inpColour": {
 					"type": "input",
@@ -432,14 +435,14 @@
 					"height": 24,
 					"dataSource": "Form.colour",
 					"dataSourceTypeHint": "text",
-					"placeholder": "#00000080",
 					"multiline": "no",
 					"fill": "transparent",
 					"events": [
 						"onDataChange"
 					],
 					"method": "ObjectMethods/inpColour.4dm",
-					"tooltip": "#RRGGBB or #RRGGBBAA"
+					"tooltip": "#RRGGBB or #RRGGBBAA",
+					"class": "field"
 				},
 				"chkShadowOnly": {
 					"type": "checkbox",
@@ -521,8 +524,8 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"fontSize": 10,
-					"stroke": "#111827",
-					"fill": "transparent"
+					"fill": "transparent",
+					"class": "field"
 				},
 				"poiTitle": {
 					"type": "text",
@@ -533,7 +536,7 @@
 					"text": "IN THIS DEMO",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"poi0": {
 					"type": "text",
@@ -543,7 +546,7 @@
 					"height": 15,
 					"text": "· file in, file out: the demo hands over a 4D.File and reads the PNG back",
 					"fontSize": 10,
-					"stroke": "#6B7280"
+					"class": "hint"
 				},
 				"poi1": {
 					"type": "text",
@@ -553,7 +556,7 @@
 					"height": 15,
 					"text": "· every press launches shadow-cli twice — composite and shadow layer",
 					"fontSize": 10,
-					"stroke": "#6B7280"
+					"class": "hint"
 				},
 				"poi2": {
 					"type": "text",
@@ -563,7 +566,7 @@
 					"height": 15,
 					"text": "· rejections come back as {ok:false; error:{code; message}}, no error dialog",
 					"fontSize": 10,
-					"stroke": "#6B7280"
+					"class": "hint"
 				},
 				"poi3": {
 					"type": "text",
@@ -573,7 +576,7 @@
 					"height": 15,
 					"text": "· the stage is the alpha PNG over a checker board; the two previews are the raw passes",
 					"fontSize": 10,
-					"stroke": "#6B7280"
+					"class": "hint"
 				},
 				"picChecker": {
 					"type": "input",
@@ -616,7 +619,7 @@
 					"text": "SUBJECT  (alpha)",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"lblShadowPrev": {
 					"type": "text",
@@ -627,7 +630,7 @@
 					"text": "SHADOW LAYER",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"picSubject": {
 					"type": "input",
@@ -670,7 +673,7 @@
 					"text": "WHAT THE COMPONENT RETURNED",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF"
+					"class": "caption"
 				},
 				"inpInfo": {
 					"type": "input",
@@ -687,8 +690,8 @@
 					"borderStyle": "none",
 					"hideFocusRing": true,
 					"fontSize": 10,
-					"stroke": "#111827",
-					"fill": "transparent"
+					"fill": "transparent",
+					"class": "field"
 				},
 				"lblGalDrop": {
 					"type": "text",
@@ -699,8 +702,68 @@
 					"text": "DROP",
 					"fontSize": 10,
 					"fontWeight": "bold",
-					"stroke": "#9CA3AF",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "caption"
+				},
+				"lblGalContact": {
+					"type": "text",
+					"left": 519,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "CONTACT",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"class": "caption"
+				},
+				"lblGalCurved": {
+					"type": "text",
+					"left": 642,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "CURVED",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"class": "caption"
+				},
+				"lblGalLong": {
+					"type": "text",
+					"left": 765,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "LONG",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"class": "caption"
+				},
+				"lblGalPerspective": {
+					"type": "text",
+					"left": 888,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "PERSPECTIVE",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"class": "caption"
+				},
+				"lblGalInner": {
+					"type": "text",
+					"left": 1011,
+					"top": 668,
+					"width": 112,
+					"height": 14,
+					"text": "INNER",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"class": "caption"
 				},
 				"picGalDrop": {
 					"type": "input",
@@ -715,20 +778,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"fill": "transparent",
+					"fill": "#FFFFFF",
 					"multiline": "no"
-				},
-				"lblGalContact": {
-					"type": "text",
-					"left": 519,
-					"top": 668,
-					"width": 112,
-					"height": 14,
-					"text": "CONTACT",
-					"fontSize": 10,
-					"fontWeight": "bold",
-					"stroke": "#9CA3AF",
-					"textAlign": "center"
 				},
 				"picGalContact": {
 					"type": "input",
@@ -743,20 +794,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"fill": "transparent",
+					"fill": "#FFFFFF",
 					"multiline": "no"
-				},
-				"lblGalCurved": {
-					"type": "text",
-					"left": 642,
-					"top": 668,
-					"width": 112,
-					"height": 14,
-					"text": "CURVED",
-					"fontSize": 10,
-					"fontWeight": "bold",
-					"stroke": "#9CA3AF",
-					"textAlign": "center"
 				},
 				"picGalCurved": {
 					"type": "input",
@@ -771,20 +810,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"fill": "transparent",
+					"fill": "#FFFFFF",
 					"multiline": "no"
-				},
-				"lblGalLong": {
-					"type": "text",
-					"left": 765,
-					"top": 668,
-					"width": 112,
-					"height": 14,
-					"text": "LONG",
-					"fontSize": 10,
-					"fontWeight": "bold",
-					"stroke": "#9CA3AF",
-					"textAlign": "center"
 				},
 				"picGalLong": {
 					"type": "input",
@@ -799,20 +826,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"fill": "transparent",
+					"fill": "#FFFFFF",
 					"multiline": "no"
-				},
-				"lblGalPerspective": {
-					"type": "text",
-					"left": 888,
-					"top": 668,
-					"width": 112,
-					"height": 14,
-					"text": "PERSPECTIVE",
-					"fontSize": 10,
-					"fontWeight": "bold",
-					"stroke": "#9CA3AF",
-					"textAlign": "center"
 				},
 				"picGalPerspective": {
 					"type": "input",
@@ -827,20 +842,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"fill": "transparent",
+					"fill": "#FFFFFF",
 					"multiline": "no"
-				},
-				"lblGalInner": {
-					"type": "text",
-					"left": 1011,
-					"top": 668,
-					"width": 112,
-					"height": 14,
-					"text": "INNER",
-					"fontSize": 10,
-					"fontWeight": "bold",
-					"stroke": "#9CA3AF",
-					"textAlign": "center"
 				},
 				"picGalInner": {
 					"type": "input",
@@ -855,98 +858,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"fill": "transparent",
+					"fill": "#FFFFFF",
 					"multiline": "no"
-				},
-				"btnGalDrop": {
-					"type": "button",
-					"left": 396,
-					"top": 684,
-					"width": 112,
-					"height": 70,
-					"text": "",
-					"style": "flat",
-					"borderStyle": "none",
-					"events": [
-						"onClick"
-					],
-					"method": "ObjectMethods/galBtn.4dm",
-					"tooltip": "Apply the drop preset"
-				},
-				"btnGalContact": {
-					"type": "button",
-					"left": 519,
-					"top": 684,
-					"width": 112,
-					"height": 70,
-					"text": "",
-					"style": "flat",
-					"borderStyle": "none",
-					"events": [
-						"onClick"
-					],
-					"method": "ObjectMethods/galBtn.4dm",
-					"tooltip": "Apply the contact preset"
-				},
-				"btnGalCurved": {
-					"type": "button",
-					"left": 642,
-					"top": 684,
-					"width": 112,
-					"height": 70,
-					"text": "",
-					"style": "flat",
-					"borderStyle": "none",
-					"events": [
-						"onClick"
-					],
-					"method": "ObjectMethods/galBtn.4dm",
-					"tooltip": "Apply the curved preset"
-				},
-				"btnGalLong": {
-					"type": "button",
-					"left": 765,
-					"top": 684,
-					"width": 112,
-					"height": 70,
-					"text": "",
-					"style": "flat",
-					"borderStyle": "none",
-					"events": [
-						"onClick"
-					],
-					"method": "ObjectMethods/galBtn.4dm",
-					"tooltip": "Apply the long preset"
-				},
-				"btnGalPerspective": {
-					"type": "button",
-					"left": 888,
-					"top": 684,
-					"width": 112,
-					"height": 70,
-					"text": "",
-					"style": "flat",
-					"borderStyle": "none",
-					"events": [
-						"onClick"
-					],
-					"method": "ObjectMethods/galBtn.4dm",
-					"tooltip": "Apply the perspective preset"
-				},
-				"btnGalInner": {
-					"type": "button",
-					"left": 1011,
-					"top": 684,
-					"width": 112,
-					"height": 70,
-					"text": "",
-					"style": "flat",
-					"borderStyle": "none",
-					"events": [
-						"onClick"
-					],
-					"method": "ObjectMethods/galBtn.4dm",
-					"tooltip": "Apply the inner preset"
 				}
 			}
 		}

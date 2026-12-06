@@ -12,17 +12,37 @@ shadow — and shows exactly what the component returns on every press.
 
 | Point of interest | Where it shows up |
 | --- | --- |
-| Six shadow types: `drop`, `contact`, `curved`, `long`, `perspective`, `inner` | `TYPE` dropdown, six-node preset gallery along the bottom |
+| Six shadow types: `drop`, `contact`, `curved`, `long`, `perspective`, `inner` | `TYPE` dropdown, six-node preset gallery along the bottom (a reference sheet, not a click target) |
 | Parameter plumbing — the ruler sliders only exist to write numbers into the same options object the CLI receives | `BLUR σ`, `OPACITY`, `OFFSET`, `ANGLE`, `DEPTH`, `SHADOW COLOUR` |
 | Two passes per press: a composite and the shadow layer on its own | stage picture and the `SUBJECT (alpha)` / `SHADOW LAYER` previews |
 | The envelope, not a black box: `ok`, `width`, `height`, timings, and the options JSON that was sent | `WHAT THE COMPONENT RETURNED` panel |
 | A component error is data, not a dialog: `type: glow` returns `{ok:false; error:{code:"E_ARGS"; message}}` | `Break it` |
 | Every press costs a process launch — the demo reports the wall time instead of hiding it | status line |
-| Presets behave like a guided tour | `Auto tour`, `Random`, the gallery buttons, `SET TIMER` |
+| Presets behave like a guided tour | `Auto tour`, `Random`, `SET TIMER` |
+| Appearance: the chrome follows the system light/dark setting, the render stage does not | `Project/Sources/styleSheets.css`, explained below |
 
-The form is pinned to the light theme, is a fixed 1160 × 780 window, and its UI text is
-English only (the underlying data — shadow names and option keys — is CLI vocabulary and
-is not translated).
+The form is a fixed 1160 × 780 window, and its UI text is English only (the underlying
+data — shadow names and option keys — is CLI vocabulary and is not translated).
+
+## Appearance
+
+The window chrome follows the macOS light/dark setting: `Project/Sources/styleSheets.css`
+defines the page, card, caption and field colours in a `prefers-color-scheme` pair, and the
+form's `colorScheme` property is left unset so 4D follows the system. 4D decides which
+branch applies **when the form opens**, so a change of appearance takes effect the next
+time the form is opened, not while it is on screen.
+
+Two surfaces are deliberately pinned light in both appearances, because the thing on them
+is a near-black shadow that has to be judged:
+
+- the render stage (`#FFFFFF`) — a dark chrome around a dark shadow would hide the very
+  thing the demo measures;
+- the six gallery thumbnails — each is rendered with `background: #FFFFFF`, so the plate
+  travels with the picture instead of depending on the panel behind it.
+
+| Light appearance | Dark appearance |
+| --- | --- |
+| ![Shadow Lab in light appearance](Documentation/images/shadowlab-runtime.png) | ![Shadow Lab in dark appearance](Documentation/images/shadowlab-runtime-dark.png) |
 
 ## Requirements
 

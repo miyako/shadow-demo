@@ -39,15 +39,26 @@ for name in dialog_screenshot goto_page_then_screenshot screenshot_and_accept; d
 	ADDED+=("$name.4dm")
 done
 
-# Let the form's On Timer fill the six gallery thumbnails before capturing.
-python3 - <<'PY' "$METHODS/screenshot_and_accept.4dm"
+# The form fills its six gallery thumbnails from On Timer. CALL FORM runs in
+# the form's own process, so DELAY PROCESS there does not let that timer run:
+# the capture would always show six empty cells. Render the gallery directly
+# instead, then give the window a moment to repaint.
+python3 - <<'PYCAP' "$METHODS/screenshot_and_accept.4dm"
 import pathlib, sys
 p = pathlib.Path(sys.argv[1])
 s = p.read_text()
-s = s.replace("\tvar $screenshot : Picture\n",
-              "\tDELAY PROCESS(Current process; 120)\n\tvar $screenshot : Picture\n", 1)
+trigger = """	var $galleryMs : Integer
+	If (Form#Null)
+		If (Form.galleryPending=True)
+			Form.galleryPending:=False
+			$galleryMs:=ShadowDemo_Gallery()
+		End if 
+	End if 
+	DELAY PROCESS(Current process; 300)
+"""
+s = s.replace("\tvar $screenshot : Picture\n", trigger + "\tvar $screenshot : Picture\n", 1)
 p.write_text(s)
-PY
+PYCAP
 
 mkdir -p "$(dirname "$OUT")"
 rm -f "$OUT"

@@ -163,6 +163,8 @@ false failure.
 | `fourdform` preview | warned about a missing `styleSheets.css` | the form declares `"css"` nowhere; all styling is in the form JSON |
 | Form JSON inputs | single-line inputs rendered as multi-line fields | `"multiline": "no"` on every value input, `"fill": "transparent"` for the flat look |
 | `4D.File.getContent()` | returns `{ size }` (an object) in 21.x, not a Blob, so `$blob:=$file.getContent()` raises `-10716` | read sizes from `4D.File.size` |
+| `OB Copy($o; *)` | the classic `*` flag is *"Incompatible type"* to the 21.x compiler (same family as `Round($value)`); `JSON Stringify($o; *)` then failed at *runtime* with error 54 | `OB Copy($o; True)`, `JSON Stringify($o)` |
+| `fourdform` preview after theming | the form now relies on `styleSheets.css`, so a standalone preview shows unthemed colours | read the colours from a runtime capture, not from the preview |
 
 ---
 
@@ -240,6 +242,64 @@ class store once `Components/` is staged (0 errors, `success:true` on 21.2 LTS 1
 not this one, so the compile pass is worth attempting in a host project with a dependency.
 And a compile report is only evidence if it is fresh: `success` is `false` in a report the
 run never rewrote, which is why `scripts/compile.sh` deletes `output/compile.json` first.
+
+---
+
+## 10. Dark mode is a substrate problem, and three plausible controls are dead ends
+
+Adding a dark appearance to a demo whose subject is a near-black shadow is not one
+decision but four, and three of the "obvious" 4D answers do not work.
+
+**The chrome can follow the OS; the stage cannot.** Removing `colorScheme` from the form is
+what makes it follow the system (`"automatic"` is not a value 4D accepts), and the colours
+have to be *removed* from the `.4DForm` JSON and defined in `Project/Sources/styleSheets.css`:
+a value in the form JSON always beats the stylesheet. The stage, the previews and the six
+gallery thumbnails stay light in both appearances, because a `#111827` shadow on a `#15171C`
+page is not a demo of anything. The thumbnails get that substrate from the component itself —
+they are rendered with `background: #FFFFFF` rather than relying on the panel behind them.
+
+Measured from the two captures now in `Documentation/images/`, same form, unpinned:
+
+| | page | panel | header band | stage |
+| --- | --- | --- | --- | --- |
+| light | `#F3F4F6` | `#FFFFFF` | `#111827` | `#FFFFFF` |
+| dark | `#15171C` | `#1E2128` | `#111827` | `#FFFFFF` |
+
+The stylesheet is resolved **once, when the form opens**: switching the OS appearance with
+the window on screen changes nothing until it is reopened. That is 4D's behaviour, not a bug
+in the CSS, and it is worth saying out loud in a demo people will switch appearance under.
+
+**Dead end 1 — `fill: transparent` on a flat button.** The six gallery thumbnails were a
+picture input with a borderless flat button laid on top as the click target. A flat button
+paints an opaque face whatever CSS says: the face measured `#FFFFFF` in light appearance
+(which is why nobody noticed for months — a white face on a white plate) and `#1E1E1E` in
+dark. `fill: #FF0000` proves the selector reaches the object; `fill: transparent` changes
+nothing, because transparent is not a face a button can have.
+
+**Dead end 2 — `"events": ["onClick"]` on an input.** The next attempt was to drop the
+button and put the handler on the picture input itself. The form then never opens: the run
+sits at a modal dialog until it is killed. Inputs take `onDataChange`/`onValidate`; a
+synthesised `onClick` key is not rejected loudly, it is rejected by the form failing to load.
+
+**Dead end 3 — `pictureButton` + `OBJECT SET PICTURE`.** A `pictureButton` is the one 4D
+object that is both an image and a click target, so the six thumbnails became
+`{"type": "pictureButton", "rowCount": 1, "columnCount": 1, "events": ["onClick"]}` fed from
+`OBJECT SET PICTURE` in the gallery method. It compiles, it runs, and every cell renders
+empty (`#15171C`, the page showing through) — the runtime picture never reaches the button
+on this build.
+
+**What ships.** The thumbnails are plain picture inputs with the plate baked into the
+rendered PNG, so they are visible in both appearances, and the gallery is a reference sheet
+rather than six click targets — `TYPE`, `Auto tour` and `Random` still change presets. The
+README says so instead of promising a click that is not there.
+
+**One capture lesson, again.** Every capture of this form showed six blank cells even after
+the thumbnails worked in the running window. The chain method runs in the form's process
+(`CALL FORM`), so `DELAY PROCESS` inside it does not let that process's `On Timer` run: the
+timer-driven gallery had never executed at screenshot time. Calling `ShadowDemo_Gallery()`
+directly from the chain fixed the picture. A screenshot is a claim about the app; only the
+app settles it — the six cells in the running window were confirmed by the person at the
+keyboard, not by a histogram.
 
 ---
 
