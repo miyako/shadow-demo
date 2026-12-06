@@ -1,5 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?><preferences stamp="5">
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences stamp="5">
 	<com.4d>
 		<compiler>
 			<options error_file="true" syntax_file="true"/>
-		</compiler>      </com.4d>  </preferences>
+		</compiler>
+	</com.4d>
+</preferences>
